@@ -1,0 +1,35 @@
+# Dependencies and generated web build
+node_modules/
+dist/
+
+# Optional local audio pack (not included in public source)
+public/sounds/
+src/game/sounds/
+
+# Android/Gradle generated files
+android/.gradle/
+android/**/build/
+android/local.properties
+android/.idea/
+android/capacitor-cordova-android-plugins/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+
+# Desktop installers and logs
+*.exe
+*.blockmap
+*.log
+
+# Local environment and signing credentials
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

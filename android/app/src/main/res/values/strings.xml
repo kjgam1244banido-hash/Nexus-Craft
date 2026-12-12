@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Nexus Craft</string>
+    <string name="title_activity_main">Nexus Craft</string>
+    <string name="package_name">com.terraforge.game</string>
+    <string name="custom_url_scheme">com.terraforge.game</string>
+</resources>
