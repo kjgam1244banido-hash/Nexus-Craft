@@ -515,7 +515,9 @@ export class Game {
       if (y > Math.floor(this.p.y)) this.p.y = y + 0.01;
       this.p.fallPeak = this.p.y;
       this.mode = "playing";
-      this.overlay = this.locked ? "none" : "help";
+      // Touch devices use the on-screen controls and never acquire pointer lock.
+      // Showing the desktop "click to play" help overlay here blocked the whole game on Android.
+      this.overlay = this.locked || this.touchCapable ? "none" : "help";
       this.notify(this.meta ? `Bem-vindo a ${this.meta.name}!` : "");
       this.emit();
     } else this.emit();
@@ -558,7 +560,12 @@ export class Game {
   }
 
   // ======================================================================= input
+  private get touchCapable() {
+    return (typeof navigator !== "undefined" && navigator.maxTouchPoints > 0)
+      || (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
+  }
   requestLock() {
+    if (this.touchCapable) return;
     sfx.unlock();
     try { void (this.canvas.requestPointerLock() as unknown as Promise<void>)?.catch?.(() => {}); } catch { /* ignore */ }
   }
@@ -625,7 +632,7 @@ export class Game {
       this.locked = document.pointerLockElement === this.canvas;
       if (!this.locked) {
         this.mouseL = this.mouseR = false;
-        if (this.mode === "playing") {
+        if (this.mode === "playing" && !this.touchCapable) {
           if (this.overlay === "none") this.setOverlay("pause");
           else if (this.overlay === "chat") this.setOverlay("none");
         }
@@ -2408,7 +2415,11 @@ export class Game {
   // ======================================================================= helpers for UI
   get playerName() { return this.settings.playerName; }
   heldName(): string { const s = this.held(); return s ? itemDef(s.id).name : ""; }
-  resume() { this.requestLock(); if (this.overlay === "pause" && this.net.role === "none") this.emit(); }
+  resume() {
+    if (this.touchCapable) { this.setOverlay("none"); return; }
+    this.requestLock();
+    if (this.overlay === "pause" && this.net.role === "none") this.emit();
+  }
   dispose() { cancelAnimationFrame(this.raf); }
 }
 

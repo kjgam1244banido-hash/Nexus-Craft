@@ -493,21 +493,34 @@ export function DeathScreen() {
 
 export function HelpScreen() {
   const g = useGame();
+  const touch = navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches;
   return (
-    <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-sm" onMouseDown={() => { if (g.overlay === "help") g.requestLock(); }}>
+    <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-black/55 backdrop-blur-sm">
       <Panel className="w-[min(560px,94vw)] p-7 text-center">
-        <h2 className="font-pixel text-2xl text-emerald-300">CLIQUE PARA JOGAR</h2>
-        <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-left text-sm text-slate-300">
-          <span><Kbd>W A S D</Kbd> mover</span><span><Kbd>Espaço</Kbd> pular</span>
-          <span><Kbd>Shift</Kbd> agachar</span><span><Kbd>Ctrl</Kbd> correr</span>
-          <span><Kbd>Esq.</Kbd> minerar / atacar</span><span><Kbd>Dir.</Kbd> colocar / usar</span>
-          <span><Kbd>1-9</Kbd> hotbar</span><span><Kbd>E</Kbd> inventário</span>
-          <span><Kbd>T</Kbd> chat</span><span><Kbd>Esc</Kbd> pausar</span>
-        </div>
-        <p className="mt-5 text-xs text-slate-400">Colete madeira (clique esq. num tronco), fabrique uma bancada e ferramentas, e sobreviva à noite!</p>
+        <h2 className="font-pixel text-2xl text-emerald-300">{touch ? "CONTROLES DE TOQUE" : "CLIQUE PARA JOGAR"}</h2>
+        {touch ? (
+          <div className="mt-5 space-y-2 text-sm text-slate-300">
+            <p>Direcional esquerdo: mover · arraste o lado direito: olhar</p>
+            <p>↑ pular/nadar · ⛏ quebrar/atacar · ▣ colocar/usar</p>
+            <p>Botão no canto superior esquerdo: inventário · II: pausar</p>
+          </div>
+        ) : (
+          <>
+            <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 text-left text-sm text-slate-300">
+              <span><Kbd>W A S D</Kbd> mover</span><span><Kbd>Espaço</Kbd> pular</span>
+              <span><Kbd>Shift</Kbd> agachar</span><span><Kbd>Ctrl</Kbd> correr</span>
+              <span><Kbd>Esq.</Kbd> minerar / atacar</span><span><Kbd>Dir.</Kbd> colocar / usar</span>
+              <span><Kbd>1-9</Kbd> hotbar</span><span><Kbd>E</Kbd> inventário</span>
+              <span><Kbd>T</Kbd> chat</span><span><Kbd>Esc</Kbd> pausar</span>
+            </div>
+            <p className="mt-5 text-xs text-slate-400">Colete madeira (clique esq. num tronco), fabrique uma bancada e ferramentas, e sobreviva à noite!</p>
+          </>
+        )}
         <div className="mt-5 flex justify-center gap-3">
-          <Btn variant="primary" onClick={() => g.requestLock()}>Jogar</Btn>
-          {g.overlay === "help" && g.meta && <Btn variant="ghost" onClick={() => g.setOverlay("pause")}>Voltar</Btn>}
+          {touch
+            ? <Btn variant="primary" onClick={() => g.setOverlay(g.meta ? "pause" : "none")}>Voltar</Btn>
+            : <Btn variant="primary" onClick={() => g.requestLock()}>Jogar</Btn>}
+          {!touch && g.overlay === "help" && g.meta && <Btn variant="ghost" onClick={() => g.setOverlay("pause")}>Voltar</Btn>}
         </div>
       </Panel>
     </div>
