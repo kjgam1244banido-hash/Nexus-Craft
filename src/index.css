@@ -87,6 +87,51 @@ canvas {
 .nexus-mobile-break { bottom: 38px; right: 94px; width: 62px; height: 62px; }
 .nexus-mobile-place { bottom: 38px; right: 22px; width: 62px; height: 62px; }
 
+/* Android-only layout. The desktop build keeps its existing sizing and controls. */
+.nexus-android,
+.nexus-android body,
+.nexus-android #root { width: 100%; height: 100%; overflow: hidden; }
+.nexus-android .nexus-app-android { height: 100dvh; width: 100vw; }
+.nexus-android .nexus-main-menu { overflow-x: hidden; overflow-y: auto; padding: 10px; }
+.nexus-android .nexus-menu-layout { min-height: 0; max-height: 100%; overflow-y: auto; padding: 8px 0 28px; }
+.nexus-android .nexus-title { margin-bottom: clamp(10px, 3vh, 24px); }
+.nexus-android .nexus-corner { bottom: 0; }
+.nexus-android .nexus-panel {
+  width: min(94vw, 680px) !important;
+  max-width: calc(100vw - 20px);
+  max-height: calc(100dvh - 20px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(12px, 2.4vw, 24px) !important;
+}
+.nexus-android .nexus-mobile-stick {
+  left: max(14px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom));
+  width: clamp(88px, 16vw, 122px); height: clamp(88px, 16vw, 122px);
+}
+.nexus-android .nexus-mobile-stick-knob { width: 42%; height: 42%; }
+.nexus-android .nexus-mobile-button { width: clamp(44px, 8.5vw, 58px); height: clamp(44px, 8.5vw, 58px); }
+.nexus-android .nexus-mobile-pause { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 40px; height: 40px; }
+.nexus-android .nexus-mobile-inventory { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); width: 40px; height: 40px; }
+.nexus-android .nexus-mobile-jump { bottom: max(96px, calc(env(safe-area-inset-bottom) + 82px)); right: max(14px, env(safe-area-inset-right)); }
+.nexus-android .nexus-mobile-sneak { bottom: max(102px, calc(env(safe-area-inset-bottom) + 88px)); right: clamp(66px, 12vw, 92px); width: clamp(42px, 7vw, 50px); height: clamp(42px, 7vw, 50px); }
+.nexus-android .nexus-mobile-break { bottom: max(18px, env(safe-area-inset-bottom)); right: clamp(66px, 12vw, 92px); }
+.nexus-android .nexus-mobile-place { bottom: max(18px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); }
+.nexus-android .nexus-mobile-prev { bottom: max(94px, calc(env(safe-area-inset-bottom) + 78px)); left: calc(50% - 70px); width: 34px; height: 34px; }
+.nexus-android .nexus-mobile-next { bottom: max(94px, calc(env(safe-area-inset-bottom) + 78px)); left: calc(50% + 36px); width: 34px; height: 34px; }
+.nexus-android .nexus-hotbar { transform: scale(.58); transform-origin: bottom center; margin-bottom: -22px; }
+.nexus-android .nexus-minimap { transform: scale(.68); transform-origin: top right; }
+.nexus-android .nexus-skin-import { display: none; }
+.nexus-android .nexus-look-zone { inset: 0 0 max(150px, 25vh) 34%; }
+@media (max-height: 420px) {
+  .nexus-android .nexus-main-menu { align-items: flex-start; }
+  .nexus-android .nexus-menu-layout { margin: auto; }
+  .nexus-android .nexus-mobile-stick { width: 86px; height: 86px; }
+  .nexus-android .nexus-mobile-jump { bottom: 88px; }
+  .nexus-android .nexus-mobile-sneak { bottom: 92px; }
+  .nexus-android .nexus-mobile-prev,
+  .nexus-android .nexus-mobile-next { bottom: 84px; }
+}
+
 @media (pointer: coarse), (max-width: 700px) {
   .nexus-hotbar { transform: scale(.70); transform-origin: bottom center; margin-bottom: -12px; }
   .nexus-main-menu { overflow-y: auto; }

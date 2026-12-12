@@ -6,6 +6,7 @@ import { ContainerScreen } from "./ui/Containers";
 import { MenuRoot, LoadingScreen, PauseMenu, SettingsOverlay, HostPanel, ClaimsPanel, DeathScreen, HelpScreen } from "./ui/Menus";
 import splashArt from "./assets/nexus-craft-nft.png";
 import { MobileControls } from "./ui/MobileControls";
+import { Capacitor } from "@capacitor/core";
 
 function Overlays() {
   const g = useGame();
@@ -26,6 +27,7 @@ export default function App() {
   const [error, setError] = useState("");
   const [showIntro, setShowIntro] = useState(true);
   const [touchDevice, setTouchDevice] = useState(false);
+  const isAndroidApp = Capacitor.isNativePlatform() && Capacitor.getPlatform() === "android";
   const g = useGame();
 
   useEffect(() => {
@@ -45,11 +47,13 @@ export default function App() {
   }, [showIntro]);
 
   useEffect(() => {
-    setTouchDevice(navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches);
-  }, []);
+    setTouchDevice(isAndroidApp || navigator.maxTouchPoints > 0 || window.matchMedia("(pointer: coarse)").matches);
+    document.documentElement.classList.toggle("nexus-android", isAndroidApp);
+    return () => document.documentElement.classList.remove("nexus-android");
+  }, [isAndroidApp]);
 
   return (
-    <div className="fixed inset-0 overflow-hidden bg-black text-slate-100 select-none">
+    <div className={`nexus-app fixed inset-0 overflow-hidden bg-black text-slate-100 select-none${isAndroidApp ? " nexus-app-android" : ""}`}>
       <canvas ref={ref} className="absolute inset-0 block h-full w-full" />
       {error && (
         <div className="absolute inset-0 flex items-center justify-center bg-slate-950 p-8 text-center">

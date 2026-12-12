@@ -153,7 +153,7 @@ function Minimap() {
   const c = g.world ? g.world.terrain.col(Math.floor(g.p.x), Math.floor(g.p.z)) : null;
   const wx = { clear: "☀️", rain: "🌧️", storm: "⛈️" }[g.weather.kind];
   return (
-    <div className="absolute right-3 top-3 w-[148px]">
+    <div className="nexus-minimap absolute right-3 top-3 w-[148px]">
       <div ref={ref} className="h-[148px] w-[148px] overflow-hidden rounded-2xl border-2 border-white/25 bg-black/60 shadow-xl" />
       <div className="mt-1 flex items-center justify-between rounded-lg bg-black/50 px-2 py-1 text-xs text-white">
         <span>{g.time > 0.0 && g.sky.env.day > 0.3 ? "🌞" : "🌙"} {String(hh).padStart(2, "0")}:{String(mm).padStart(2, "0")}</span>
@@ -192,7 +192,7 @@ export function Hud() {
         </div>
       )}
       {g.mode === "playing" && g.overlay === "none" && (
-        <button type="button" onClick={() => g.pickSkin()} className="pointer-events-auto absolute right-3 bottom-3 rounded-lg border border-white/20 bg-black/55 px-3 py-1.5 text-xs text-white shadow-lg backdrop-blur hover:bg-black/75" title="Importar skin de imagem para o boneco quadrado">
+        <button type="button" onClick={() => g.pickSkin()} className="nexus-skin-import pointer-events-auto absolute right-3 bottom-3 rounded-lg border border-white/20 bg-black/55 px-3 py-1.5 text-xs text-white shadow-lg backdrop-blur hover:bg-black/75" title="Importar skin de imagem para o boneco quadrado">
           Importar skin · K
         </button>
       )}
