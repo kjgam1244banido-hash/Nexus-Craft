@@ -62,10 +62,10 @@ export function MobileControls() {
       {tapButton("▣", "nexus-mobile-inventory", () => g.touchMenu("inventory"), "Inventário")}
       {tapButton("‹", "nexus-mobile-prev", () => g.touchMenu("previous"), "Slot anterior")}
       {tapButton("›", "nexus-mobile-next", () => g.touchMenu("next"), "Próximo slot")}
-      {holdButton("↑", "nexus-mobile-jump", () => g.touchKey("Space", true), () => g.touchKey("Space", false), "Pular / nadar")}
-      {holdButton("⛏", "nexus-mobile-break", () => g.touchBreak(true), () => g.touchBreak(false), "Quebrar / atacar")}
-      {holdButton("▣", "nexus-mobile-place", () => g.touchPlace(true), () => g.touchPlace(false), "Colocar / usar")}
-      {holdButton("⌄", "nexus-mobile-sneak", () => g.touchKey("ShiftLeft", true), () => g.touchKey("ShiftLeft", false), "Agachar")}
+      {holdButton("⬆", "nexus-mobile-jump", () => g.touchKey("Space", true), () => g.touchKey("Space", false), "Pular / nadar")}
+      {holdButton("⚔", "nexus-mobile-break", () => g.touchBreak(true), () => g.touchBreak(false), "Quebrar / atacar")}
+      {holdButton("▧", "nexus-mobile-place", () => g.touchPlace(true), () => g.touchPlace(false), "Colocar / usar")}
+      {holdButton("⬇", "nexus-mobile-sneak", () => g.touchKey("ShiftLeft", true), () => g.touchKey("ShiftLeft", false), "Agachar")}
     </div>
   );
 }

@@ -5,7 +5,7 @@ import type { GameMode } from "../game/storage";
 import type { TransportKind } from "../game/net";
 import { loadMods, saveMods, parseModManifest, MOD_TEMPLATE, type NexusMod } from "../game/mods";
 import { cn } from "../utils/cn";
-import menuArt from "../assets/nexus-craft-nft.png";
+import menuArt from "../assets/nexus-craft-display.svg";
 
 // ------------------------------------------------------------------ settings
 export function SettingsPanel({ onClose }: { onClose: () => void }) {
@@ -158,7 +158,7 @@ export function MenuRoot() {
   const g = useGame();
   const [screen, setScreen] = useState<MenuScreen>("main");
   return (
-    <div className="nexus-main-menu absolute inset-0 flex items-center justify-center p-4 sm:p-8" style={{ backgroundImage: `linear-gradient(180deg, rgba(42,24,12,.35), rgba(13,18,23,.64)), url(${menuArt})` }}>
+    <div className="nexus-main-menu absolute inset-0 flex items-center justify-center p-4 sm:p-8" style={{ backgroundImage: `linear-gradient(180deg, rgba(10,12,35,.24), rgba(5,9,22,.57)), url(${menuArt})` }}>
       {screen === "main" && (
         <div className="nexus-menu-layout w-full max-w-[610px]">
           <Title />
@@ -526,3 +526,4 @@ export function HelpScreen() {
     </div>
   );
 }
+

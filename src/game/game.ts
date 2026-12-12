@@ -515,9 +515,8 @@ export class Game {
       if (y > Math.floor(this.p.y)) this.p.y = y + 0.01;
       this.p.fallPeak = this.p.y;
       this.mode = "playing";
-      // Touch devices use the on-screen controls and never acquire pointer lock.
-      // Showing the desktop "click to play" help overlay here blocked the whole game on Android.
-      this.overlay = this.locked || this.touchCapable ? "none" : "help";
+      // Enter the world directly; controls remain available from the pause menu.
+      this.overlay = "none";
       this.notify(this.meta ? `Bem-vindo a ${this.meta.name}!` : "");
       this.emit();
     } else this.emit();

@@ -105,17 +105,22 @@ canvas {
   padding: clamp(12px, 2.4vw, 24px) !important;
 }
 .nexus-android .nexus-mobile-stick {
-  left: max(14px, env(safe-area-inset-left)); bottom: max(18px, env(safe-area-inset-bottom));
-  width: clamp(88px, 16vw, 122px); height: clamp(88px, 16vw, 122px);
+  left: max(18px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom));
+  width: clamp(82px, 17vw, 104px); height: clamp(82px, 17vw, 104px);
+  border-radius: 10px; border-color: rgba(255,255,255,.38); background: rgba(28,31,34,.38);
 }
-.nexus-android .nexus-mobile-stick-knob { width: 42%; height: 42%; }
-.nexus-android .nexus-mobile-button { width: clamp(44px, 8.5vw, 58px); height: clamp(44px, 8.5vw, 58px); }
+.nexus-android .nexus-mobile-stick-knob { width: 42%; height: 42%; border-radius: 7px; }
+.nexus-android .nexus-mobile-button {
+  width: clamp(42px, 8vw, 52px); height: clamp(42px, 8vw, 52px); border-radius: 9px;
+  border: 2px solid rgba(15,18,20,.85); background: rgba(75,78,78,.70);
+  box-shadow: inset 0 1px rgba(255,255,255,.27), 0 2px 5px #0009;
+}
 .nexus-android .nexus-mobile-pause { top: max(10px, env(safe-area-inset-top)); right: max(10px, env(safe-area-inset-right)); width: 40px; height: 40px; }
 .nexus-android .nexus-mobile-inventory { top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); width: 40px; height: 40px; }
-.nexus-android .nexus-mobile-jump { bottom: max(96px, calc(env(safe-area-inset-bottom) + 82px)); right: max(14px, env(safe-area-inset-right)); }
-.nexus-android .nexus-mobile-sneak { bottom: max(102px, calc(env(safe-area-inset-bottom) + 88px)); right: clamp(66px, 12vw, 92px); width: clamp(42px, 7vw, 50px); height: clamp(42px, 7vw, 50px); }
-.nexus-android .nexus-mobile-break { bottom: max(18px, env(safe-area-inset-bottom)); right: clamp(66px, 12vw, 92px); }
-.nexus-android .nexus-mobile-place { bottom: max(18px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); }
+.nexus-android .nexus-mobile-jump { bottom: max(152px, calc(env(safe-area-inset-bottom) + 132px)); right: max(18px, env(safe-area-inset-right)); }
+.nexus-android .nexus-mobile-sneak { bottom: max(98px, calc(env(safe-area-inset-bottom) + 78px)); right: max(18px, env(safe-area-inset-right)); width: clamp(42px, 8vw, 52px); height: clamp(42px, 8vw, 52px); }
+.nexus-android .nexus-mobile-break { bottom: max(44px, calc(env(safe-area-inset-bottom) + 24px)); right: max(74px, calc(env(safe-area-inset-right) + 56px)); }
+.nexus-android .nexus-mobile-place { bottom: max(44px, calc(env(safe-area-inset-bottom) + 24px)); right: max(18px, env(safe-area-inset-right)); }
 .nexus-android .nexus-mobile-prev { bottom: max(94px, calc(env(safe-area-inset-bottom) + 78px)); left: calc(50% - 70px); width: 34px; height: 34px; }
 .nexus-android .nexus-mobile-next { bottom: max(94px, calc(env(safe-area-inset-bottom) + 78px)); left: calc(50% + 36px); width: 34px; height: 34px; }
 .nexus-android .nexus-hotbar { transform: scale(.58); transform-origin: bottom center; margin-bottom: -22px; }
